@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Gal for PC-FX : Web builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="logo">TG</span>
+  <h1>Time Gal <span>for PC-FX</span></h1>
+</header>
+
+<div id="firefox-warning" class="warn-banner" hidden>
+  <b>Firefox can't build this disc.</b>
+  Firefox's video decoder gives the movies' pictures as RGB, and the disc
+  needs the original YUV pictures to come out byte for byte the same as the
+  reference build. Please open this page in a current <b>Chrome</b> or
+  <b>Edge</b> on a desktop.
+</div>
+
+<div id="serve-warning" hidden>
+  <b>This page has to be served over HTTP.</b>
+  Browsers will not run its workers or fetch its base files from a page opened
+  straight off the disk (<code>file://</code>). From the <code>web</code>
+  directory run <code>python3 -m http.server 8765</code> and open
+  <code>http://127.0.0.1:8765/</code>.
+</div>
+
+<main>
+  <p class="intro">An unofficial port of Time Gal by gameblabla for the NEC PC-FX.
+    This page builds the disc from your own copy of the game.</p>
+
+  <h2>1 &middot; Your game files</h2>
+  <article class="card" id="card-zip">
+    <div class="card-head">
+      <h3>TIMEGAL HD Remaster (Steam, Windows)</h3>
+      <span class="badge required">required</span>
+    </div>
+    <p class="hint">The port needs the game files from the Steam release
+      of <b>TIMEGAL HD Remaster</b> for Windows (app ID <code>3050490</code>).
+      Don't have it?
+      <a href="https://store.steampowered.com/app/3050490/TIMEGAL_HDRemaster/" target="_blank"
+         rel="noopener">Buy it on Steam</a>.</p>
+    <p class="hint">In Steam, right-click the game &rarr; <b>Manage</b> &rarr;
+      <b>Browse local files</b>, and zip the folder that opens (or just its
+      <code>TIMEGAL HD Remaster_Data/StreamingAssets</code> folder).</p>
+    <div class="drop">
+      <input type="file" id="f-zip" accept=".zip" hidden>
+      <span class="drop-icon">&#8681;</span>
+      <span class="drop-text">drop the game's <b>.zip</b> here, or tap to choose it</span>
+      <span class="drop-sub" data-role="status">nothing selected</span>
+    </div>
+  </article>
+
+  <h2>2 &middot; Build</h2>
+  <article class="card build">
+    <p class="hint">Use a current Chrome or Edge on a desktop, with about 2.5&nbsp;GB of free
+      memory, and keep the tab in front. It takes a few minutes.</p>
+    <div class="build-row">
+      <button id="btn-build" class="primary">Build the disc</button>
+      <label class="opt">Threads <select id="threads"></select></label>
+    </div>
+    <div class="meter"><div class="meter-fill" id="meter"></div><span class="meter-pct" id="meter-pct"></span></div>
+    <div class="meter-text"><span id="build-status">checking the browser&hellip;</span> <span id="meter-text"></span></div>
+    <div class="log" id="log"><div class="log-empty">the build log shows up here</div></div>
+  </article>
+
+  <h2>How it works</h2>
+  <article class="card">
+    <p class="hint">The page reads the game's own movie and sound files from
+      your zip and converts them, in your browser, into a working PC-FX disc
+      (<code>timegal.cue</code> and its <code>.bin</code> tracks), for an
+      emulator or for burning. Nothing is uploaded.</p>
+    <p class="hint">Code and PC-FX port by <b>gameblabla</b>.</p>
+  </article>
+</main>
+
+<footer>
+  <span>Time Gal is &copy; TAITO. This builder carries none of the game's movies: they come from your own copy.</span>
+</footer>
+
+<script>
+if (location.protocol === 'file:') document.getElementById('serve-warning').hidden = false;
+if (/firefox|fxios/i.test(navigator.userAgent)) document.getElementById('firefox-warning').hidden = false;
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
