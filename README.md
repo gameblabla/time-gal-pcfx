@@ -1,5 +1,7 @@
 # Time Gal for PC-FX
 
+![Time Gal opening image](https://github.com/gameblabla/time-gal-pcfx/blob/simp/screenshots/timegal_shot_2672.png?raw=true)![Time Gal : Mammoth with Gal](https://github.com/gameblabla/time-gal-pcfx/blob/simp/screenshots/timegal_shot_3488.png?raw=true)
+
 This is a port of Time Gal, Taito's 1985 Laserdisc game, now for the NEC PC-FX.
 
 Link to builder to have a working ISO below :
