@@ -2720,12 +2720,12 @@
  },
  "track": {
   "file": "timegal_f2.bin",
-  "lba": 944,
+  "lba": 945,
   "gap": 150,
   "min_track": 300,
   "copies": 2,
   "size": 653188032,
-  "crc32": "e6ea1a8a"
+  "crc32": "445c1893"
  },
  "cue": "timegal.cue",
  "base": [
@@ -2736,8 +2736,8 @@
   },
   {
    "file": "timegal.bin",
-   "size": 1215984,
-   "crc32": "b9e2dea8"
+   "size": 1218336,
+   "crc32": "1bc9c5de"
   }
  ]
 }
